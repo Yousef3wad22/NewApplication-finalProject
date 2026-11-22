@@ -83,7 +83,7 @@ public class RegisterActivity extends AppCompatActivity {
         myUser.setPhone(phone);
         myUser.setPassw(password);
 
-        //تتصل بقاعدة البيانات وتنفذ استعلام الإدخال لتخزين المستعمل الجديد في الجدول:
+
        userViewModel.insert(myUser);
 
         //تظهر رسالة للمستعمل تؤكد نجاح عملية التسجيل، ثم تُغلق شاشة التسجيل وتعود للشاشة السابقة عبر الدالة finish():
