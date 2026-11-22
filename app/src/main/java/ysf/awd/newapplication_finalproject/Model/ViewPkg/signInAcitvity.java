@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import ysf.awd.newapplication_finalproject.Model.Model.MyUserTable.MyUser;
 import ysf.awd.newapplication_finalproject.Model.viewmodel.UserViewModel;
@@ -33,6 +34,7 @@ public class signInAcitvity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_sign_in);
+        userViewModel=new ViewModelProvider(this).get(UserViewModel.class);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.signIn), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -46,6 +48,7 @@ public class signInAcitvity extends AppCompatActivity {
         button2 = findViewById(R.id.button2);
         btnGoToRegister = findViewById(R.id.btnGoToRegister);
         button2.setOnClickListener(v -> signInUser());
+
 
         btnGoToRegister.setOnClickListener(v -> {
             Intent intent = new Intent(signInAcitvity.this, RegisterActivity.class);
@@ -72,6 +75,7 @@ public class signInAcitvity extends AppCompatActivity {
             editUserName.setError(null);
         }
 
+
         // فحص كلمة المرور
         if (TextUtils.isEmpty(password)) {
             editPassword.setError("الرجاء إدخال كلمة المرور");
@@ -84,6 +88,7 @@ public class signInAcitvity extends AppCompatActivity {
         } else {
             editPassword.setError(null);
         }
+
 
         // التنفيذ والانتقال للصفحة الرئيسية (فقط إذا كانت المدخلات سليمة)
         if (isValid) {

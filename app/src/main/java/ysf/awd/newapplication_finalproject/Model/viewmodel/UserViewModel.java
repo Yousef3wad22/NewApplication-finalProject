@@ -3,6 +3,7 @@ package ysf.awd.newapplication_finalproject.Model.viewmodel;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
 import java.util.List;
@@ -10,12 +11,12 @@ import java.util.List;
 import ysf.awd.newapplication_finalproject.Model.Model.MyUserTable.MyUser;
 import ysf.awd.newapplication_finalproject.Model.repositories.UserRepository;
 
-public class UserViewModel {
+public class UserViewModel extends AndroidViewModel {
     private final UserRepository repository;
     private final LiveData<List<MyUser>> allUsers;
 
     public UserViewModel(@NonNull Application application) {
-        super();
+        super(application);
         repository = new UserRepository(application);
         allUsers = repository.getAllUsers();
     }

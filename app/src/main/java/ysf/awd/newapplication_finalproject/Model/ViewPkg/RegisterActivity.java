@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import ysf.awd.newapplication_finalproject.Model.AppDataBase;
 import ysf.awd.newapplication_finalproject.Model.Model.MyUserTable.MyUser;
@@ -42,7 +43,7 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_register);
-
+        userViewModel=new ViewModelProvider(this).get(UserViewModel.class);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -54,9 +55,6 @@ public class RegisterActivity extends AppCompatActivity {
         etPhone = findViewById(R.id.etPhone);
         etPassword = findViewById(R.id.etPassword);
         btnRegister = findViewById(R.id.btnRegister);
-
-
-
         Button btnRegister = findViewById(R.id.btnRegister);
 
 
@@ -77,6 +75,7 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
 
+
 //نشئ كائناً جديداً من فئة MyUser وتُدخل فيه البيانات التي قرأتها من الشاشة:
         MyUser myUser = new MyUser();
         myUser.setFullName(fullName);
@@ -85,14 +84,15 @@ public class RegisterActivity extends AppCompatActivity {
         myUser.setPassw(password);
 
         //تتصل بقاعدة البيانات وتنفذ استعلام الإدخال لتخزين المستعمل الجديد في الجدول:
-        AppDataBase db = AppDataBase.getDB(getApplicationContext());
-        db.getMyUserQuery().insert(myUser);
+       userViewModel.insert(myUser);
 
         //تظهر رسالة للمستعمل تؤكد نجاح عملية التسجيل، ثم تُغلق شاشة التسجيل وتعود للشاشة السابقة عبر الدالة finish():
         Toast.makeText(this, "User registered successfully", Toast.LENGTH_SHORT).show();
         finish();
 
     }
+
+
 
 
     }
