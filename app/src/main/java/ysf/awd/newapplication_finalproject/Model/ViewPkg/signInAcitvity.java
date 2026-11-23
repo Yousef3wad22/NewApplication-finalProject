@@ -107,6 +107,7 @@ public class signInAcitvity extends AppCompatActivity {
             } else { // البريد أو كلمة المرور غير صحيحة في قاعدة البيانات
                 Toast.makeText(this, "البريد الإلكتروني أو كلمة المرور غير صحيحة", Toast.LENGTH_SHORT).show();
             }
+
         }
 
         return isValid;

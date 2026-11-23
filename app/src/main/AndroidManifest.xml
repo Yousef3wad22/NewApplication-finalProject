@@ -22,6 +22,10 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".Model.ViewPkg.WelcomeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".Model.ViewPkg.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

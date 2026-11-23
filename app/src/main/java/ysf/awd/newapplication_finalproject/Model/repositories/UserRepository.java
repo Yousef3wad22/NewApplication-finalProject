@@ -108,7 +108,10 @@ public class UserRepository {
 
 
     public MyUser login(String email, String password) {
-        userQuery.login(email,password);
+        List<MyUser> users = userQuery.login(email, password);
+        if (users != null && !users.isEmpty()) {
+            return users.get(0);
+        }
         return null;
     }
 }

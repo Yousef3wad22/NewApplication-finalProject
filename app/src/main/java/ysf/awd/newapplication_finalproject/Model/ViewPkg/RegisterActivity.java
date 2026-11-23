@@ -84,7 +84,7 @@ public class RegisterActivity extends AppCompatActivity {
         myUser.setPassw(password);
 
 
-       userViewModel.insert(myUser);
+        userViewModel.insert(myUser);
 
         //تظهر رسالة للمستعمل تؤكد نجاح عملية التسجيل، ثم تُغلق شاشة التسجيل وتعود للشاشة السابقة عبر الدالة finish():
         Toast.makeText(this, "User registered successfully", Toast.LENGTH_SHORT).show();
