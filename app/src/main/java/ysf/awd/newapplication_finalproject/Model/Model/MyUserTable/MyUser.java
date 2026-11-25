@@ -19,6 +19,10 @@ public class MyUser
     public String phone;
     public String passw;
 
+
+
+    private String uid;
+
     public String getEmail() {
         return email;
     }
@@ -70,4 +74,16 @@ public class MyUser
                 '}';
     }
 
+    public String getUid() {
+        return uid;
+    }
+
+
+    public void setUid(String uid) {
+        this.uid = uid;
+    }
+
+    public void setFirestoreUid(String uid) {
+        this.uid=uid;
+    }
 }
