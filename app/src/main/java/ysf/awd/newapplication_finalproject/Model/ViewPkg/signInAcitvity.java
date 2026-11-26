@@ -34,7 +34,7 @@ public class signInAcitvity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_sign_in);
-        userViewModel=new ViewModelProvider(this).get(UserViewModel.class);
+        userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.signIn), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -57,6 +57,7 @@ public class signInAcitvity extends AppCompatActivity {
 
 
     }
+
     public boolean signInUser() {
         String email = editUserName.getText().toString().trim();
         String password = editPassword.getText().toString().trim();
@@ -93,28 +94,26 @@ public class signInAcitvity extends AppCompatActivity {
         // التنفيذ والانتقال للصفحة الرئيسية (فقط إذا كانت المدخلات سليمة)
         if (isValid) {
             // فحص البيانات مع قاعدة البيانات أو ViewModel
-            userViewModel.login(email,password).observe(this,user ->{
-            if (user != null) { // تم العثور على المستخدم (بيانات صحيحة)
-                Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
+            userViewModel.login(email, password).observe(this, user ->
+            {
+                if (user != null) { // تم العثور على المستخدم (بيانات صحيحة)
+                    Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
 
-                // الانتقال إلى الصفحة الرئيسية
-                button2.setOnClickListener(v -> {
-                    Intent intent = new Intent(signInAcitvity.this, MainActivity.class);
-                    startActivity(intent);
-                });
+                    // الانتقال إلى الصفحة الرئيسية
+                    button2.setOnClickListener(v -> {
+                        Intent intent = new Intent(signInAcitvity.this, MainActivity.class);
+                        startActivity(intent);
+                    });
 
-            } else { // البريد أو كلمة المرور غير صحيحة في قاعدة البيانات
-                Toast.makeText(this, "البريد الإلكتروني أو كلمة المرور غير صحيحة", Toast.LENGTH_SHORT).show();
+                } else { // البريد أو كلمة المرور غير صحيحة في قاعدة البيانات
+                    Toast.makeText(this, "البريد الإلكتروني أو كلمة المرور غير صحيحة", Toast.LENGTH_SHORT).show();
+
+
+                }
             });
 
-
-
         }
-
         return isValid;
-    }
-
-
     }
 }
 
