@@ -93,8 +93,7 @@ public class signInAcitvity extends AppCompatActivity {
         // التنفيذ والانتقال للصفحة الرئيسية (فقط إذا كانت المدخلات سليمة)
         if (isValid) {
             // فحص البيانات مع قاعدة البيانات أو ViewModel
-            MyUser user = userViewModel.login(email, password);
-
+            userViewModel.login(email,password).observe(this,user ->{
             if (user != null) { // تم العثور على المستخدم (بيانات صحيحة)
                 Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
 
@@ -106,7 +105,9 @@ public class signInAcitvity extends AppCompatActivity {
 
             } else { // البريد أو كلمة المرور غير صحيحة في قاعدة البيانات
                 Toast.makeText(this, "البريد الإلكتروني أو كلمة المرور غير صحيحة", Toast.LENGTH_SHORT).show();
-            }
+            });
+
+
 
         }
 
@@ -114,5 +115,6 @@ public class signInAcitvity extends AppCompatActivity {
     }
 
 
+    }
 }
 

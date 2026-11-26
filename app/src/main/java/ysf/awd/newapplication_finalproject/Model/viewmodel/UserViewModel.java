@@ -4,6 +4,7 @@ import android.app.Application;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
 
 import ysf.awd.newapplication_finalproject.Model.Model.MyUserTable.MyUser;
 import ysf.awd.newapplication_finalproject.Model.repositories.UserRepository;
@@ -98,7 +99,7 @@ public class UserViewModel extends AndroidViewModel {
      * @param password كلمة المرور.
      * @return كائن {@link MyUser} المطابق للبيانات، أو null في حال خطأ البريد أو كلمة المرور.
      */
-    public MyUser login(String email, String password) {
+    public LiveData<MyUser> login(String email, String password) {
         return repository.login(email, password);
     }
 

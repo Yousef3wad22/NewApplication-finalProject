@@ -72,10 +72,8 @@ public class UserRepository {
         // المرحلة 6: إرجاع LiveData فوراً - النتيجة ستصل لاحقاً عند اكتمال العمليات السحابية
         return userLiveData;
     }
-    /**
-     * تسجيل الدخول لمستخدم موجود
-     */
-    public MutableLiveData<MyUser> login(String email, String password) {
+    /** * تسجيل الدخول لمستخدم موجود*/
+    public LiveData<MyUser> login(String email, String password) {
         // المرحلة 1: إنشاء كائن LiveData قابل للتعديل لإرسال النتيجة لاحقاً
         MutableLiveData<MyUser> userLiveData = new MutableLiveData<>();
         // المرحلة 3: محاولة تسجيل الدخول في Firebase Authentication
@@ -108,8 +106,6 @@ public class UserRepository {
         // المرحلة 7: إرجاع LiveData فوراً - النتيجة ستصل لاحقاً عند اكتمال العمليات السحابية
         return userLiveData;
     }
-
-
     /**
      * جلب المستخدم الحالي المسجل دخوله في Firebase Authentication.
      *
@@ -125,6 +121,7 @@ public class UserRepository {
         mAuth.signOut();
     }
 }
+
 
 
 
