@@ -30,13 +30,13 @@ public class RegisterActivity extends AppCompatActivity {
 
     private UserViewModel userViewModel;
 
-    public static boolean isValidEmail(String email){
-        if (TextUtils.isEmpty(email)){
-            return false;
-        }
-        return Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches();
-
-    }
+//    public static boolean isValidEmail(String email){
+//        if (TextUtils.isEmpty(email)){
+//            return false;
+//        }
+//        return Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches();
+//
+//    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +55,6 @@ public class RegisterActivity extends AppCompatActivity {
         etPhone = findViewById(R.id.etPhone);
         etPassword = findViewById(R.id.etPassword);
         btnRegister = findViewById(R.id.btnRegister);
-        Button btnRegister = findViewById(R.id.btnRegister);
 
 
         btnRegister.setOnClickListener(v -> saveUser());
@@ -73,6 +72,31 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             return;
         }
+        boolean isValid=true;
+        // فحص البريد الإلكتروني
+        if (TextUtils.isEmpty(email)) {
+            etEmail.setError("الرجاء إدخال البريد الإلكتروني");
+            etEmail.requestFocus();
+            isValid = false;
+        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etEmail.setError("صيغة البريد الإلكتروني غير صحيحة");
+            etEmail.requestFocus();
+            isValid = false;
+        } else {
+            etEmail.setError(null);
+        }
+        // فحص كلمة المرور
+        if (TextUtils.isEmpty(password)) {
+            etPassword.setError("الرجاء إدخال كلمة المرور");
+            etPassword.requestFocus();
+            isValid = false;
+        } else if (password.length() < 6) {
+            etPassword.setError("كلمة المرور يجب أن تتكون من 6 خانات على الأقل");
+            etPassword.requestFocus();
+            isValid = false;
+        } else {
+            etPassword.setError(null);
+        }
 
 
 
@@ -85,11 +109,11 @@ public class RegisterActivity extends AppCompatActivity {
 
 
         userViewModel.registerUser(myUser);
-
-        //تظهر رسالة للمستعمل تؤكد نجاح عملية التسجيل، ثم تُغلق شاشة التسجيل وتعود للشاشة السابقة عبر الدالة finish():
-        Toast.makeText(this, "User registered successfully", Toast.LENGTH_SHORT).show();
-        finish();
-
+        if (isValid==true) {
+            //تظهر رسالة للمستعمل تؤكد نجاح عملية التسجيل، ثم تُغلق شاشة التسجيل وتعود للشاشة السابقة عبر الدالة finish():
+            Toast.makeText(this, "User registered successfully", Toast.LENGTH_SHORT).show();
+            finish();
+        }
     }
 
 
