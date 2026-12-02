@@ -19,26 +19,6 @@
         android:text="Add New Task"
         android:textSize="16sp" />
 
-    <Button
-        android:id="@+id/btnRegisterScreen"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:insetBottom="15dp"
-        android:text="Regiter User"
-        android:textSize="16sp" />
-
-    <Button
-        android:id="@+id/btnSignInScreen"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:insetBottom="15dp"
-        android:text="Sign In"
-        android:textSize="16sp" />
-
     <RelativeLayout
         android:id="@+id/Main"
         android:layout_width="match_parent"
@@ -50,6 +30,10 @@
         android:layout_height="match_parent"
         android:layout_above="@id/bottom_navigation" >
 
+        <Spinner
+            android:id="@+id/spnrOperations"
+            android:layout_width="match_parent"
+            android:layout_height="50dp" />
     </FrameLayout>
         <!-- شريط التنقل السفلي -->
         <com.google.android.material.bottomnavigation.BottomNavigationView
