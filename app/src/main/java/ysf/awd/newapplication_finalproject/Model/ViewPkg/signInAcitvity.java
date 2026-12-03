@@ -58,7 +58,7 @@ public class signInAcitvity extends AppCompatActivity {
 
     }
 
-    public boolean signInUser() {
+    public void signInUser() {
         String email = editUserName.getText().toString().trim();
         String password = editPassword.getText().toString().trim();
         boolean isValid = true;
@@ -98,22 +98,17 @@ public class signInAcitvity extends AppCompatActivity {
             {
                 if (user != null) { // تم العثور على المستخدم (بيانات صحيحة)
                     Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
-
-                    // الانتقال إلى الصفحة الرئيسية
-                    button2.setOnClickListener(v -> {
-                        Intent intent = new Intent(signInAcitvity.this, MainActivity.class);
-                        startActivity(intent);
-                    });
+                    // الانتقال إلى الصفحة الرئيسية مباشرة
+                    Intent intent = new Intent(signInAcitvity.this, MainActivity.class);
+                    startActivity(intent);
+                    finish();
 
                 } else { // البريد أو كلمة المرور غير صحيحة في قاعدة البيانات
                     Toast.makeText(this, "البريد الإلكتروني أو كلمة المرور غير صحيحة", Toast.LENGTH_SHORT).show();
-
-
                 }
             });
 
         }
-        return isValid;
+
     }
 }
-

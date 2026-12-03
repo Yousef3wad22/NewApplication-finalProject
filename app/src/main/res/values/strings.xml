@@ -16,6 +16,15 @@
     <string name="history">History</string>
     <string name="dont_have_account">Don\'t have an account? Register</string>
 
+    <string-array name="operations_array">
+        <item>Household Items</item>
+        <item>طرح</item>
+        <item>ضرب</item>
+        <item>قسمة</item>
+    </string-array>
+
+
+
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
         volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus

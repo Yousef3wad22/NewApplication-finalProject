@@ -1,7 +1,10 @@
 package ysf.awd.newapplication_finalproject.Model.ViewPkg;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -10,10 +13,14 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import ysf.awd.newapplication_finalproject.Model.AppDataBase;
 import ysf.awd.newapplication_finalproject.Model.Model.MySubjectTable.MySubject;
@@ -43,11 +50,11 @@ public class MainActivity extends AppCompatActivity {
         subjectQuery.insert(s2);
         setContentView(R.layout.activity_main);
         // 3 بناء الوسيط وتحديد واجهة تنسيق لمعطى واحد
-        ArrayAdapter<String> adapter=new ArrayAdapter <>(getApplicationContext(),
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(getApplicationContext(),
                 android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         // 4 data source مصدر معطيات (ممكن ان يكون قائمة من قاعدة بيانات مثلا)
-        String[]ar={"قسمة","جمع","طرح","ضرب"};
+        String[] ar = {"Household Items", "Electronics", "Garden & Tools", "Books", "Kids Toys", "Other"};
         // 5 تحديد المعطيات للوسيط
         adapter.addAll(ar);
         // 6 ربط الكائن المرئي بالوسيط
@@ -58,34 +65,92 @@ public class MainActivity extends AppCompatActivity {
             return insets;
 
         });
-        spnrOperations= findViewById(R.id.spnrOperations);
+        spnrOperations = findViewById(R.id.spnrOperations);
         btnAddTaskScreen = findViewById(R.id.btnAddTaskScreen);
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
 
-        spnrOperations.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                // جلب النص الخاص بالعنصر الذي تم اختياره من القائمة
-                String selectedOperation = parent.getItemAtPosition(position).toString();
+        // عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
+        if (savedInstanceState == null) {
+            replaceFragment(new HomeFragment());
+        }
 
-                // عرض رسالة Toast تحتوي على العملية التي تم اختيارها
-                Toast.makeText(MainActivity.this, selectedOperation, Toast.LENGTH_SHORT).show();
+        bottomNav.setOnItemSelectedListener(item -> { // معالج الحدث عند اختيار عنصر من عناصر الشريط السفلي
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_home) {
+                replaceFragment(new HomeFragment());
+                return true;
+            } else if (itemId == R.id.nav_dashboard) {
+                replaceFragment(new DashboardFragment());
+                return true;
+            } else if (itemId == R.id.nav_settings) {
+                replaceFragment(new SettingsFragment());
+                return true;
             }
+            return false;
+        });
+    }
 
+    // دالة مساعدة لتبديل محتوى الـ FrameLayout
+    private void replaceFragment(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
+    }
+
+    /**
+     * بناء ديالوغ
+     */
+    public void showYesNoDialog() {
+        // تجهيز بناء شباك حوار "ديالوغ" يتلقى بارمتر مؤشر للنشاط (اكتيفيتي) الحالي
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Log out"); // تحديد العنوان
+        builder.setMessage("Are you sure?"); // تحديد فحوى شباك الحوار
+
+        // النص على الزر ومعالج الحدث
+        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
             @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-                // يمكن تركها فارغة أو كتابة كود في حال لم يتم اختيار أي عنصر
+            public void onClick(DialogInterface dialogInterface, int i) {
+                // معالجة حدث للموافقة
+                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
+                finish();
             }
         });
 
+        // النص على الزر ومعالج الحدث
+        builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                // معالجة حدث للموافقة
+                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
+            }
+        });
 
+        AlertDialog dialog = builder.create(); // بناء شباك الحوار - ديالوغ
+        dialog.show(); // عرض الشباك
     }
-        public void onClick(View view) {
-            Intent i = new Intent(MainActivity.this, AddTaskActivity.class);
-            startActivity(i);
-        }
-        public void onClickR(View view) {
-            Intent i = new Intent(MainActivity.this, RegisterActivity.class);
-            startActivity(i);
-        }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
     }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.action_history) {
+            Toast.makeText(this, "settings", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if ((R.id.action_signout)) {
+            showYesNoDialog();
+            return true;
+        }
+
+
+        return super.onOptionsItemSelected(item);
+    }
+}
+
+
 
