@@ -10,13 +10,13 @@
     tools:context=".Model.ViewPkg.MainActivity">
 
     <Button
-        android:id="@+id/btnAddTaskScreen"
+        android:id="@+id/btnAddItemScreen"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:gravity="center"
         android:insetBottom="15dp"
-        android:text="Add New Task"
+        android:text="Add New Item"
         android:textSize="16sp" />
 
     <RelativeLayout

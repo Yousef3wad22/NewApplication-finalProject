@@ -16,7 +16,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
-import ysf.awd.newapplication_finalproject.Model.Model.MyUserTable.MyUser;
+
 import ysf.awd.newapplication_finalproject.Model.viewmodel.UserViewModel;
 import ysf.awd.newapplication_finalproject.R;
 

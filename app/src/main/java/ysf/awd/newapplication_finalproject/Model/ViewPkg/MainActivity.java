@@ -1,12 +1,9 @@
 package ysf.awd.newapplication_finalproject.Model.ViewPkg;
 
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.Spinner;
@@ -28,7 +25,7 @@ import ysf.awd.newapplication_finalproject.Model.Model.MySubjectTable.MySubjectQ
 import ysf.awd.newapplication_finalproject.R;
 
 public class MainActivity extends AppCompatActivity {
-    private Button btnAddTaskScreen;
+    private Button btnAddItemScreen;
     private Spinner spnrOperations;
 
     @Override
@@ -57,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
         String[] ar = {"Household Items", "Electronics", "Garden & Tools", "Books", "Kids Toys", "Other"};
         // 5 تحديد المعطيات للوسيط
         adapter.addAll(ar);
+        spnrOperations = findViewById(R.id.spnrOperations);
         // 6 ربط الكائن المرئي بالوسيط
         spnrOperations.setAdapter(adapter);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -65,8 +63,8 @@ public class MainActivity extends AppCompatActivity {
             return insets;
 
         });
-        spnrOperations = findViewById(R.id.spnrOperations);
-        btnAddTaskScreen = findViewById(R.id.btnAddTaskScreen);
+
+        btnAddItemScreen = findViewById(R.id.btnAddItemScreen);
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
 
         // عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
@@ -121,7 +119,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 // معالجة حدث للموافقة
-                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Action cancelled", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -142,14 +140,16 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.action_history) {
             Toast.makeText(this, "settings", Toast.LENGTH_SHORT).show();
             return true;
-        } else if ((R.id.action_signout)) {
+        } else if ((id==R.id.action_signout)) {
             showYesNoDialog();
             return true;
         }
 
 
+
         return super.onOptionsItemSelected(item);
     }
+
 }
 
 

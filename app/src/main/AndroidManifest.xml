@@ -34,6 +34,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".Model.ViewPkg.AddItemForSharingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".Model.ViewPkg.RegisterActivity"
             android:exported="false"
             android:theme="@style/Theme.NewApplicationfinalProject"
