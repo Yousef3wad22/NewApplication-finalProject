@@ -1,6 +1,7 @@
 package ysf.awd.newapplication_finalproject.Model.ViewPkg;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -66,6 +67,10 @@ public class MainActivity extends AppCompatActivity {
 
         btnAddItemScreen = findViewById(R.id.btnAddItemScreen);
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        btnAddItemScreen.setOnClickListener(view ->  {
+            Intent intent = new Intent(MainActivity.this, AddItemForSharingActivity.class);
+            startActivity(intent);
+        });
 
         // عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
         if (savedInstanceState == null) {

@@ -1,5 +1,6 @@
 package ysf.awd.newapplication_finalproject.Model.ViewPkg;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.ArrayAdapter;
@@ -8,6 +9,7 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -21,7 +23,8 @@ public class AddItemForSharingActivity extends AppCompatActivity {
 
     private TextInputEditText etItemName, etItemDescription;
     private Spinner spinnerItemCategory;
-    private Button btnShareItem, btnCancelItem;
+    private Button btnShareItem;
+    private Button btnCancelItem;
 
     /**
      * دالة onCreate تُنفذ عند إنشاء النشاط، تقوم بتفعيل وضع EdgeToEdge،
@@ -61,9 +64,20 @@ public class AddItemForSharingActivity extends AppCompatActivity {
      * وإظهار رسالة تأكيد نجاح المشاركة ثم إغلاق الشاشة.
      */
     private void shareItem() {
-        String itemName = etItemName.getText() != null ? etItemName.getText().toString().trim() : "";
-        String itemDesc = etItemDescription.getText() != null ? etItemDescription.getText().toString().trim() : "";
-        String category = spinnerItemCategory.getSelectedItem() != null ? spinnerItemCategory.getSelectedItem().toString() : "";
+        String itemName = "";
+        if (etItemName.getText() != null) {
+            itemName = etItemName.getText().toString().trim();
+        }
+
+        String itemDesc = "";
+        if (etItemDescription.getText() != null) {
+            itemDesc = etItemDescription.getText().toString().trim();
+        }
+
+        String category = "";
+        if (spinnerItemCategory.getSelectedItem() != null) {
+            category = spinnerItemCategory.getSelectedItem().toString();
+        }
 
         if (TextUtils.isEmpty(itemName)) {
             etItemName.setError("Please enter item name");
@@ -79,5 +93,31 @@ public class AddItemForSharingActivity extends AppCompatActivity {
 
         Toast.makeText(this, "Item '" + itemName + "' shared successfully in " + category, Toast.LENGTH_LONG).show();
         finish();
+        // استدعاء الدالة وتمرير المتغيرات إليها
+        showYesNoDialog(itemName, category);
+    }
+
+    public void showYesNoDialog(String itemName, String category) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Share Item");
+        builder.setMessage("Are you sure you want to share '" + itemName + "'?");
+
+        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                Toast.makeText(AddItemForSharingActivity.this, "Item '" + itemName + "' shared successfully in " + category, Toast.LENGTH_LONG).show();
+                finish();
+            }
+        });
+
+        builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                Toast.makeText(AddItemForSharingActivity.this, "Action cancelled", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        // هذا السطر ضروري لإظهار النافذة على الشاشة
+        builder.show();
     }
 }
