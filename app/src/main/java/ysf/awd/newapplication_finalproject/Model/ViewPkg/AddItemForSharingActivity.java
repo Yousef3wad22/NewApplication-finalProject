@@ -1,6 +1,7 @@
 package ysf.awd.newapplication_finalproject.Model.ViewPkg;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.ArrayAdapter;
@@ -55,7 +56,7 @@ public class AddItemForSharingActivity extends AppCompatActivity {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerItemCategory.setAdapter(adapter);
 
-        btnShareItem.setOnClickListener(v -> shareItem());
+       // btnShareItem.setOnClickListener(v -> shareItem());
         btnCancelItem.setOnClickListener(v -> finish());
     }
 
@@ -105,6 +106,8 @@ public class AddItemForSharingActivity extends AppCompatActivity {
         builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialogInterface, int i) {
+                Intent intent = new Intent(AddItemForSharingActivity.this, AddItemForSharingActivity.class);
+                startActivity(intent);
                 Toast.makeText(AddItemForSharingActivity.this, "Item '" + itemName + "' shared successfully in " + category, Toast.LENGTH_LONG).show();
                 finish();
             }
@@ -118,6 +121,7 @@ public class AddItemForSharingActivity extends AppCompatActivity {
         });
 
         // هذا السطر ضروري لإظهار النافذة على الشاشة
-        builder.show();
+        AlertDialog dialog = builder.create(); // بناء شباك الحوار - ديالوغ
+        dialog.show(); // عرض الشباك
     }
 }
