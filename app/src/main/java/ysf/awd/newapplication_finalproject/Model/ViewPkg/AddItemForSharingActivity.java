@@ -1,7 +1,9 @@
 package ysf.awd.newapplication_finalproject.Model.ViewPkg;
 
+import android.Manifest;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -16,8 +18,11 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -34,7 +39,8 @@ public class AddItemForSharingActivity extends AppCompatActivity {
     private Button btnCancelItem;
     private Button btnCapturePhoto;
     private ImageView imgItemPhoto;
-    private ActivityResultLauncher<Intent> cameraLauncher;
+    private static final int CAMERA_REQUEST = 100;
+    private static final int CAMERA_PERMISSION_CODE = 101;
 
 
     /**
@@ -58,6 +64,7 @@ public class AddItemForSharingActivity extends AppCompatActivity {
         spinnerItemCategory = findViewById(R.id.spinnerItemCategory);
         btnShareItem = findViewById(R.id.btnShareItem);
         btnCancelItem = findViewById(R.id.btnCancelItem);
+        btnCapturePhoto = findViewById(R.id.btnCapturePhoto);
         imgItemPhoto = findViewById(R.id.imgItemPhoto);
 
 
@@ -71,8 +78,21 @@ public class AddItemForSharingActivity extends AppCompatActivity {
         btnShareItem.setOnClickListener(v -> shareItem());
         btnCancelItem.setOnClickListener(v -> finish());
 
-    }
+    imgItemPhoto.setOnClickListener(v ->
 
+    {
+        // فحص إذا كان إذن الكاميرا ممنوحاً مسبقاً
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                != PackageManager.PERMISSION_GRANTED) {
+            // طلب الإذن من المستخدم
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_CODE);
+        } else {
+            // الإذن موجود، افتح الكاميرا مباشرة
+            openCamera();
+        }
+    });
+}
     /**
      * دالة shareItem تقوم بالتحقق من صحة المدخلات (اسم العنصر ووصفه)
      * وإظهار رسالة تأكيد نجاح المشاركة ثم إغلاق الشاشة.
@@ -141,5 +161,35 @@ public class AddItemForSharingActivity extends AppCompatActivity {
         // هذا السطر ضروري لإظهار النافذة على الشاشة
         AlertDialog dialog = builder.create(); // بناء شباك الحوار - ديالوغ
         dialog.show(); // عرض الشباك
+    }
+
+
+    // دالة تشغيل تطبيق الكاميرا
+    private void openCamera() {
+        Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        startActivityForResult(cameraIntent, CAMERA_REQUEST);
+    }
+
+    // معالجة رد المستخدم على طلب إذن الكاميرا
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == CAMERA_PERMISSION_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                openCamera();
+            } else {
+                Toast.makeText(this, "يجب السماح بإذن الكاميرا لالتقاط صورة", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    // 6. استقبال الصورة وعرضها داخل الـ ImageView
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == CAMERA_REQUEST && resultCode == RESULT_OK && data != null) {
+            Bitmap photo = (Bitmap) data.getExtras().get("data");
+            imgItemPhoto.setImageBitmap(photo);
+        }
     }
 }
