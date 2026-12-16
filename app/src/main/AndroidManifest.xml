@@ -58,6 +58,9 @@
             android:name=".Model.ViewPkg.SignOutActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <uses-permission android:name="android.permission.CAMERA" />
+
     </application>
 
 </manifest>
