@@ -31,9 +31,12 @@ import com.google.android.material.textfield.TextInputEditText;
 
 import ysf.awd.newapplication_finalproject.R;
 
+// تعريف كلاس النشاط الخاص بإضافة عنصر للمشاركة
 public class AddItemForSharingActivity extends AppCompatActivity {
 
+    // تعريف حقول إدخال اسم ووصف العنصر
     private TextInputEditText etItemName, etItemDescription;
+    // تعريف القائمة المنسدلة للتصنيفات
     private Spinner spinnerItemCategory;
     private Button btnShareItem;
     private Button btnCancelItem;
@@ -78,20 +81,21 @@ public class AddItemForSharingActivity extends AppCompatActivity {
         btnShareItem.setOnClickListener(v -> shareItem());
         btnCancelItem.setOnClickListener(v -> finish());
 
-    imgItemPhoto.setOnClickListener(v ->
+        View.OnClickListener cameraClickListener = v -> {
+            // فحص إذا كان إذن الكاميرا ممنوحاً مسبقاً
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                    != PackageManager.PERMISSION_GRANTED) {
+                // طلب الإذن من المستخدم
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_CODE);
+            } else {
+                // الإذن موجود، افتح الكاميرا مباشرة
+                openCamera();
+            }
+        };
 
-    {
-        // فحص إذا كان إذن الكاميرا ممنوحاً مسبقاً
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-                != PackageManager.PERMISSION_GRANTED) {
-            // طلب الإذن من المستخدم
-            ActivityCompat.requestPermissions(this,
-                    new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_CODE);
-        } else {
-            // الإذن موجود، افتح الكاميرا مباشرة
-            openCamera();
-        }
-    });
+        btnCapturePhoto.setOnClickListener(cameraClickListener);
+        imgItemPhoto.setOnClickListener(cameraClickListener);
 }
     /**
      * دالة shareItem تقوم بالتحقق من صحة المدخلات (اسم العنصر ووصفه)
@@ -178,7 +182,7 @@ public class AddItemForSharingActivity extends AppCompatActivity {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 openCamera();
             } else {
-                Toast.makeText(this, "يجب السماح بإذن الكاميرا لالتقاط صورة", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Camera permission is required to take a photo", Toast.LENGTH_SHORT).show();
             }
         }
     }

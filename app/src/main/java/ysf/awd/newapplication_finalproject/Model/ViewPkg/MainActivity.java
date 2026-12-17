@@ -143,15 +143,19 @@ public class MainActivity extends AppCompatActivity {
         int id = item.getItemId();
 
         if (id == R.id.action_history) {
-            Toast.makeText(this, "settings", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
+            startActivity(intent);
+            Toast.makeText(this, "Hestory", Toast.LENGTH_SHORT).show();
             return true;
         } else if ((id==R.id.action_signout)) {
             showYesNoDialog();
             return true;
+        } else if (id==R.id.action_settings){
+            Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
+            startActivity(intent);
+            Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
+            return true;
         }
-
-
-
         return super.onOptionsItemSelected(item);
     }
 
