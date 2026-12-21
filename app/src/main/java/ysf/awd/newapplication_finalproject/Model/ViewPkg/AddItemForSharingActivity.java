@@ -44,6 +44,7 @@ public class AddItemForSharingActivity extends AppCompatActivity {
     private ImageView imgItemPhoto;
     private static final int CAMERA_REQUEST = 100;
     private static final int CAMERA_PERMISSION_CODE = 101;
+    private Bitmap capturedPhoto = null;
 
 
     /**
@@ -174,14 +175,21 @@ public class AddItemForSharingActivity extends AppCompatActivity {
         startActivityForResult(cameraIntent, CAMERA_REQUEST);
     }
 
-    // معالجة رد المستخدم على طلب إذن الكاميرا
+
+    // دالة جاهزة في أندرويد تستقبل رد المستخدم على طلب الإذن (سماح أو رفض)
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        // تنفيذ السلوك الافتراضي للدالة في النظام أولاً
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        // التأكد أن هذا الرد يخص طلب إذن الكاميرا وليس إذناً آخر
         if (requestCode == CAMERA_PERMISSION_CODE) {
+            // التأكد أن النتيجة غير فارغة وأن المستخدم ضغط على "سماح" (Allow)
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // فتح الكاميرا مباشرة لأن الإذن تم منحه
                 openCamera();
+                // في حال قام المستخدم بالضغط على "رفض" (Deny)
             } else {
+                // عرض رسالة قصيرة توضح أن إذن الكاميرا مطلوب لالتقاط الصورة
                 Toast.makeText(this, "Camera permission is required to take a photo", Toast.LENGTH_SHORT).show();
             }
         }
@@ -191,9 +199,12 @@ public class AddItemForSharingActivity extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == CAMERA_REQUEST && resultCode == RESULT_OK && data != null) {
-            Bitmap photo = (Bitmap) data.getExtras().get("data");
-            imgItemPhoto.setImageBitmap(photo);
+        if (requestCode == CAMERA_REQUEST && resultCode == RESULT_OK && data != null && data.getExtras() != null) {
+            capturedPhoto = (Bitmap) data.getExtras().get("data");
+            imgItemPhoto.setImageBitmap(capturedPhoto);
+            imgItemPhoto.setVisibility(View.VISIBLE); // لإظهار الصورة
         }
     }
+
 }
+

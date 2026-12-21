@@ -53,7 +53,7 @@
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etItemDescription"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="75dp"
                 android:inputType="textMultiLine"
                 android:minLines="3" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -87,11 +87,10 @@
         <ImageView
             android:id="@+id/imgItemPhoto"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="139dp"
             android:layout_marginBottom="16dp"
-            android:scaleType="centerCrop"
-            android:visibility="gone"
-            android:contentDescription="Item Photo Preview" />
+            android:contentDescription="Item Photo Preview"
+            android:scaleType="centerCrop" />
 
         <!-- Share Button -->
         <Button
